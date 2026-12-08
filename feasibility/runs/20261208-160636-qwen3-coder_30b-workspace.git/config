@@ -1,0 +1,8 @@
+[core]
+	repositoryformatversion = 0
+	filemode = true
+	bare = false
+	logallrefupdates = true
+	worktree = /Users/ashirarif/local-llms/feasibility/runs/20261208-160636-qwen3-coder_30b-workspace
+	ignorecase = true
+	precomposeunicode = true

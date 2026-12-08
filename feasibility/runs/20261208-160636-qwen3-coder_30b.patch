@@ -1,0 +1,71 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index b8ebd30..4ef9145 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,4 +1,4 @@
+-import { Sidebar } from "./components/Sidebar";
++import { AppSidebar } from "./components/AppSidebar";
+ 
+ const NAV_ITEMS = [
+   { label: "Dashboard", href: "/" },
+@@ -10,7 +10,7 @@ const NAV_ITEMS = [
+ export default function App() {
+   return (
+     <div style={{ display: "flex" }}>
+-      <Sidebar items={NAV_ITEMS} activeHref="/" />
++      <AppSidebar items={NAV_ITEMS} activeHref="/" />
+       <main style={{ flex: 1, padding: 24 }}>
+         <h1>Dashboard</h1>
+       </main>
+diff --git a/src/components/AppSidebar.tsx b/src/components/AppSidebar.tsx
+new file mode 100644
+index 0000000..2bbcb35
+--- /dev/null
++++ b/src/components/AppSidebar.tsx
+@@ -0,0 +1,32 @@
++type SidebarItem = {
++  label: string;
++  href: string;
++};
++
++type SidebarProps = {
++  items: SidebarItem[];
++  activeHref: string;
++};
++
++export function AppSidebar({ items, activeHref }: SidebarProps) {
++  return (
++    <aside style={{ width: 260, minHeight: "100vh", background: "#111827", color: "#fff" }}>
++      <div style={{ padding: 20, fontWeight: 700 }}>Orio OMS</div>
++      <nav>
++        {items.map((item) => (
++          <a
++            key={item.href}
++            href={item.href}
++            style={{
++              display: "block",
++              padding: "12px 20px",
++              background: item.href === activeHref ? "#1f2937" : "transparent",
++            }}
++          >
++            {item.label}
++          </a>
++        ))}
++      </nav>
++    </aside>
++  );
++}
+\ No newline at end of file
+diff --git a/src/components/Sidebar.tsx b/src/components/Sidebar.tsx
+index f455ebf..5eded10 100644
+--- a/src/components/Sidebar.tsx
++++ b/src/components/Sidebar.tsx
+@@ -8,7 +8,7 @@ type SidebarProps = {
+   activeHref: string;
+ };
+ 
+-export function Sidebar({ items, activeHref }: SidebarProps) {
++export function AppSidebar({ items, activeHref }: SidebarProps) {
+   return (
+     <aside style={{ width: 260, minHeight: "100vh", background: "#111827", color: "#fff" }}>
+       <div style={{ padding: 20, fontWeight: 700 }}>Orio OMS</div>

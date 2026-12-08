@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-08T07:06:48.285473+00:00",
+  "model": "qwen2.5-coder:7b",
+  "repo": "/Users/ashirarif/local-llms/feasibility/sample-repos/orio-oms-frontend",
+  "task": "Which file contains the Sidebar component, and how is its width set?",
+  "limits": {
+    "max_steps": 8,
+    "max_seconds": 300,
+    "num_ctx": 16384
+  },
+  "steps": [],
+  "outcome": "ollama_error",
+  "final_answer": "Cannot reach Ollama at http://127.0.0.1:11434 ([Errno 61] Connection refused). Is the server running?",
+  "total_seconds": 0.02,
+  "tool_call_counts": {
+    "ok": 0,
+    "denied": 0,
+    "error": 0
+  }
+}
